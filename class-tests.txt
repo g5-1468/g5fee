@@ -52,13 +52,33 @@ Describe any three apss u have created in class
 min 25 words(no long sentence)
 answers should include why(utilization)
 
-routing
-global state management
-notification
-pagination
-API
-supabase
-authentication system
+1. Routing
+Created a multi-page app. Learned routes and navigation.
+Utilization: Move between pages without reloading.
+
+2. Global State Management
+Created an app sharing data between components. Learned global state.
+Utilization: Maintain consistent data across the app.
+
+3. Notification
+Created an app displaying notifications. Learned notification handling.
+Utilization: Inform users about updates and events.
+
+4. Pagination
+Created an app displaying data page-wise. Learned pagination.
+Utilization: Handle large datasets and improve performance.
+
+5. API
+Created an app fetching external data. Learned API requests and responses.
+Utilization: Connect applications with external services.
+
+6. Supabase
+Created an app using Supabase. Learned database operations and data storage.
+Utilization: Manage backend and database easily.
+
+7. Authentication System
+Created an app with signup and login. Learned user authentication.
+Utilization: Verify users and protect personal data.
 
 _____________________________________________________________________________________________________
 
