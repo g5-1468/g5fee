@@ -1,27 +1,27 @@
-/* eslint-disable react-refresh/only-export-components */
-import { createContext } from "react";
-import { Child_Gen1} from "./components/Child_Gen1";
+import { Carousel } from "./Carousel";
+// import { Carousel2 } from "./carousel2";
+import { useStudentStore } from "./useStudentStore";
+import { useNavigate } from "react-router-dom";   
+import { toast } from "react-toastify";
+import { Notes } from "./Notes";
+import { useAuthStore } from "./useAuthStore";
 
-export const LoginContext = createContext();
-export const DarkModeContext = createContext();
+const imageUrls = [car1, car2, car3, car4];
+const App= () => {
+  return (
+    <div className="hf bg72 fyc">
+      <h3>Image Carousel with Swiper Library</h3>
 
-export function App() {
-    return (
-        <>
-        <LoginContext value={false}>
-            <DarkModeContext value={true}>
-                <section className="hf fxc bg50 p2">
-                    <div className = "w51 fyc b1 p2">
-                        <h2>Use Context Demo</h2>
-                        <h3> Level-A ( Top Level )</h3>
-                        <h3>
-                            Context for Login Status and Dark Mode have been created 
-                        </h3>
-                        <Child_Gen1 />
-                    </div>
-                </section>
-            </DarkModeContext>
-        </LoginContext>
-        </>
-    )
-}
+      <div className="fyc bg71 p3 br2 mt2">
+
+
+
+        <div className="mt2">
+          <Carousel2 images= { imageUrls} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;

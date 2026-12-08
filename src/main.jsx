@@ -1,15 +1,10 @@
-import React from "react";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index3.css";
-import { Header } from "./Header.jsx";
-import Footer from "./Footer.jsx";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
 
-createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <Header />
-        <div style={{ minHeight: "calc(100vh - 4rem)" }}></div>
-        <Footer />
-    </StrictMode>
-);
-
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
