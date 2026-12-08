@@ -13,7 +13,7 @@
 11. Libraries (react-router-dom, react-icons, axios, react-toastify, swiper, react-data-table-component)
 12. GitHub Copilot Chat
 
-________________________________________________________________________________________________
+__________________________________________________________________________________________________________________________________________________________________
 
 Test: 1 most important topic
 Max 50 words.
@@ -26,7 +26,7 @@ and accessing DOM elements using 'useRef'. Changes in state trigger re-rendering
 Summary:-
 React State: 'useState', 'useEffect', 'useRef', re-rendering.
 
-_________________________________________________________________________________________________
+__________________________________________________________________________________________________________________________________________________________________
 
 Test: 2 most important topics
 Min 25 Max 50 words
@@ -43,7 +43,7 @@ These operations manage application data using Axios for API requests and JSON S
 
 Summary:- Create, Read, Update, Delete.
 
-___________________________________________________________________________________________________
+__________________________________________________________________________________________________________________________________________________________________
 
 Test: five questions
 Describe any three apss u have created in class
@@ -80,7 +80,7 @@ Utilization: Manage backend and database easily.
 Created an app with signup and login. Learned user authentication.
 Utilization: Verify users and protect personal data.
 
-_____________________________________________________________________________________________________
+__________________________________________________________________________________________________________________________________________________________________
 
 # NOTES APP SUMMARY
 
@@ -131,3 +131,72 @@ Once authentication is successful, the Notes interface becomes accessible. Users
 Zustand stores manage the application state and interact with the Supabase database. Every user's notes are associated with their unique user ID, keeping their data separate.
 
 When the user logs out, the active session is terminated. This completes the application's authentication and note management process.
+
+__________________________________________________________________________________________________________________________________________________________________
+
+your project
+
+what is the project 
+what is the use of the project
+five functionalities of the project
+
+destructuring, search, sort, map, reduce, slice, filter, spread
+
+checklist: routing, notification, global state management, database connection.
+
+--------------------------------------------------------------------------------------------------------------
+
+### NOIRBOX — Movie Ticket Booking Website
+
+# What is the project
+NOIRBOX is a movie ticket booking website. Users can see movies, choose a show, pick seats and book tickets. 
+It is built with React for the front end, Java for the back end (REST API), and MySQL as the database.
+
+# What is the use
+It lets a person book a movie ticket online without going to the counter. 
+The data is saved in a real database, so booked seats, bookings and reviews are the same for every user.
+
+## Five functionalities
+1. See movies — now showing and coming soon, with search, genre and language filters.
+2. See showtimes — pick a date and city, and see which theatre has which show.
+3. Pick seats — a seat map shows seats that are already booked, and the price changes by row.
+4. Book and cancel tickets — fill the form, get a confirmation, and cancel later; the seats become free again.
+5. Write reviews — give stars, add tags, write a review, and mark other reviews as helpful.
+
+## The eight JavaScript concepts
+1. Destructuring — Taking values out of an object or array in one line.
+In our project: `const { movieId } = useParams()`, `const { user, movies } = useApp()`, `function MovieCard({ movie })`.
+
+2. Search — Checking if text contains what the user typed.
+In our project: `m.title.toLowerCase().includes(q)` in `Movies.jsx`; the search text is stored in Context.
+
+3. Sort — Arranging items in an order.
+In our project: `[...movies].sort((a, b) => b.popularity - a.popularity)` on Home; sort by rating or title in Movies.
+
+4. Map — Making a new list by changing every item; used to show lists.
+In our project: `movies.map(...)` for movie cards, `rows.map(row => row.seats.map(...))` for the seat map.
+
+5. Reduce — Combining a whole list into one value.
+In our project: `tickets.reduce((sum, t) => sum + t.price, 0)` for the total price; average rating of reviews.
+
+6. Slice — Taking only a part of a list.
+In our project: `now.slice(0, 5)` for featured movies, `popular.slice(0, 4)`, top tags `.slice(0, 5)`.
+
+7. Filter — Keeping only the items that match a condition.
+In our project: `movies.filter(m => m.status === 'now-showing')`, genre filters, `selected.filter(id => id !== seatId)` to remove a seat.
+
+8. Spread — Copying a list or object and adding to it.
+In our project: `[...selected, seatId]` to add a seat, `[...prev, tag]` for tags, `{ ...prev, ...patch }` to update the booking draft, `[...new Set()]` to remove duplicates.
+
+## Checklist — does our project have it?
+*Routing* — Yes. We use React Router. There are 9 pages like `/movies`, `/movies/:movieId`, `/seats/:showId` and `/bookings`.
+`useNavigate` moves the user after booking, and an unknown URL goes back to home.
+
+*Notification* — Yes. A toast message shows after posting a review and hides in 4.5 seconds.
+We also show error and success messages, a loading message while data comes from the server, empty screens when nothing is found, and a message when someone else books your seat first.
+
+*Global state management* — Yes. We use the Context API (`AppContext` + `useApp()`).
+It stores the city, logged-in user, search text, selected seats, movie list and loading/error state. `useMemo` keeps it fast, and city/user/seats are saved in `localStorage`.
+
+*Database connection* — Yes. The Java back end connects to MySQL using JDBC. Booking uses a transaction so two people cannot get the same seat. 
+The front end calls the REST API with fetch (`api.js`), e.g. `/api/movies`, `/api/shows/{id}/seats`, `/api/bookings`.
